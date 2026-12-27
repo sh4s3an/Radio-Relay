@@ -1,4 +1,4 @@
-
+# Radio Relay
 **Version 1.0.0** · A small, dependency-free Python tool for finding radio stream URLs and making them available to desktop radio players through a local address. 
 ##### Made with the help of AI.
 
@@ -32,23 +32,19 @@ And so, this tool was bestowed upon this earth!
 
 No third-party Python packages are required.
 
-## Run it!
+## Run it:
 
 1. Download this repository or clone it to your computer.
 2. Open a terminal in the project folder.
 3. Run:
-
    ```powershell
    python radio_relay.py
    ```
-
 4. Paste a station webpage URL or direct stream URL when prompted.
 5. Add this local address to your desktop radio player as a custom station to tune in your :
-
    ```text
    http://127.0.0
    ```
-
 6. Keep **Radio Relay** running while listening. To switch stations, paste another station URL into the terminal, then stop and play the station again in your player.
 7. Enter `q` to quit.
 
@@ -72,7 +68,6 @@ This is **not** a universal radio extractor. A website may require JavaScript, a
 ## Run the tests
 
 The test suite uses mocked webpage responses and does not contact live radio stations:
-
 ```powershell
 python -m unittest discover -s tests -v
 ```
