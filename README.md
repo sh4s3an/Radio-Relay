@@ -2,7 +2,7 @@
 
 **Version 1.0.0** · A small, dependency-free Python tool for finding radio stream URLs and making them available to desktop radio players through a local address.
 
-## Why I made it
+## Reason of creation
 
 I wanted to add more radio stations to Traydio, but some were not easy to find or add using custom stream URLs. So I started exploring their websites using Firefox Developer Tools—inspecting network requests, HTML elements, and embedded players.
 
@@ -12,7 +12,7 @@ I wondered: why not automate the whole process?
 
 This is my first public GitHub project. It started as a small personal problem and became an opportunity to learn about HTML, HLS streams, HTTP redirects, Python, testing, and GitHub.
 
-## How it works
+## How it works under the hood
 
 1. Enter a station webpage URL or a direct stream URL in the terminal.
 2. Radio Relay checks the page for a supported stream URL and follows supported `stream-player` iframes.
@@ -22,7 +22,7 @@ This is my first public GitHub project. It started as a small personal problem a
 
 Radio Relay does **not** carry, record, or convert the audio. The player connects directly to the station's streaming server after the redirect.
 
-## Requirements
+## Requirements (3):
 
 - Python 3.9 or newer
 - An internet connection
@@ -30,7 +30,7 @@ Radio Relay does **not** carry, record, or convert the audio. The player connect
 
 No third-party Python packages are required.
 
-## Run it
+## Run it!
 
 1. Download this repository or clone it to your computer.
 2. Open a terminal in the project folder.
