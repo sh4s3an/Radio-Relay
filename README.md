@@ -1,4 +1,4 @@
-# Radio Relay 
+# **Radio Relay** 
 
 **Version 1.0.0** · A small, dependency-free Python tool for finding radio stream URLs and making them available to desktop radio players through a local address. 
 ##### Made with the help of AI.
@@ -16,12 +16,12 @@ This is my first public GitHub project. It started as a small personal problem a
 ## How it works under the hood:
 
 1. Enter a station webpage URL or a direct stream URL in the terminal.
-2. Radio Relay checks the page for a supported stream URL and follows supported `stream-player` iframes.
+2. **Radio Relay** checks the page for a supported stream URL and follows supported `stream-player` iframes.
 3. It starts a local HTTP server at `127.0.0.1:8765`.
-4. Add `http://127.0.0` to your desktop radio player.
-5. Whenever the player requests `/stream`, Radio Relay checks the selected URL again and responds with an HTTP redirect to the stream.
+4. Add `http://127.0.0` to your **radio player.** (if it supports URLs.)
+5. Whenever the player requests `/stream`, **Radio Relay** checks the selected URL again and responds with an HTTP redirect to the stream.
 
-Radio Relay does **not** carry, record, or convert the audio. The player connects directly to the station's streaming server after the redirect.
+**Radio Relay** does **not** carry, record, or convert the audio. The player connects directly to the station's streaming server after the redirect.
 
 ## Requirements (3):
 
@@ -48,7 +48,7 @@ No third-party Python packages are required.
    http://127.0.0
    ```
 
-6. Keep Radio Relay running while listening. To switch stations, paste another station URL into the terminal, then stop and play the station again in your player.
+6. Keep **Radio Relay** running while listening. To switch stations, paste another station URL into the terminal, then stop and play the station again in your player.
 7. Enter `q` to quit.
 
 ## Supported URL patterns
@@ -58,15 +58,15 @@ No third-party Python packages are required.
 - Stream URLs found in static HTML `source`, `audio`, `video`, and `embed` elements.
 - Pages that embed a `stream-player` iframe containing a supported stream URL.
 
-This is **not** a universal radio extractor. A website may require JavaScript, authentication, a private API, or a player structure that Radio Relay does not understand.
+This is **not** a universal radio extractor. A website may require JavaScript, authentication, a private API, or a player structure that **Radio Relay** does not understand.
 
 ## Token and playback limitations
 
-- Radio Relay fetches the selected webpage again when the player requests `/stream`. This can obtain a fresh signed URL when the webpage generates one during that request.
+- **Radio Relay** fetches the selected webpage again when the player requests `/stream`. This can obtain a fresh signed URL when the webpage generates one during that request.
 - Refreshing is not guaranteed. It depends on how the station website and streaming provider issue their URLs.
-- A direct stream URL is returned as supplied. If it contains an expired token, Radio Relay cannot refresh it unless you enter the webpage that generates a fresh URL.
-- HLS playback depends on the desktop player's HLS support. Radio Relay only redirects; it does not convert HLS into MP3 or AAC.
-- The local address only works while Radio Relay is running on the same computer.
+- A direct stream URL is returned as supplied. If it contains an expired token, **Radio Relay** cannot refresh it unless you enter the webpage that generates a fresh URL.
+- HLS playback depends on the desktop player's HLS support. **Radio Relay** only redirects; it does not convert HLS into MP3 or AAC.
+- The local address only works while **Radio Relay** is running on the same computer.
 
 ## Run the tests
 
@@ -80,7 +80,7 @@ python -m unittest discover -s tests -v
 
 The server listens on `127.0.0.1` (loopback), not on your public network interface. It is intended for applications running on the same computer. Only enter station URLs from websites you trust. Do not change the host to `0.0.0.0` unless you understand the implications of exposing the relay to other devices.
 
-Radio Relay does not save station URLs or stream links to disk, nor does it collect geolocation data. It also avoids printing signed stream URLs that may contain temporary tokens. However, station websites will still see your public IP address when the program fetches their webpages.
+**Radio Relay** does not save station URLs or stream links to disk, nor does it collect geolocation data. It also avoids printing signed stream URLs that may contain temporary tokens. However, station websites will still see your public IP address when the program fetches their webpages.
 
 ## License
 
