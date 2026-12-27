@@ -1,7 +1,7 @@
 # Radio Relay 
 
 **Version 1.0.0** · A small, dependency-free Python tool for finding radio stream URLs and making them available to desktop radio players through a local address. 
-#### Made with the help of AI.
+##### Made with the help of AI.
 
 ## Reason of creation:
 
