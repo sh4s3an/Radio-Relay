@@ -1,6 +1,33 @@
-# Radio Relay
-**Version 1.0.0** · A small, dependency-free Python tool for finding radio stream URLs and making them available to desktop radio players through a local address. 
-##### Made with the help of AI.
+<div align="center">
+
+  <img width="260" alt="Radio Relay" src="https://github.com/user-attachments/assets/63e0fa4e-f7be-4873-ba8a-c6ea70d78e23"/>
+
+  <h1>Radio Relay</h1>
+
+  <p>
+    <strong>A lightweight, dependency-free Python tool that resolves online radio stream URLs and serves them locally to desktop radio players.</strong>
+  </p>
+
+  <p>
+    <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-181717?style=flat-square" />
+    <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-181717?style=flat-square&logo=python&logoColor=white" />
+    <img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-none-181717?style=flat-square" />
+    <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-181717?style=flat-square" />
+  </p>
+
+  <p>
+    <a href="#how-it-works-under-the-hood">How It Works</a> ·
+    <a href="#run-it">Quick Start</a> ·
+    <a href="#supported-url-patterns">Supported Streams</a> ·
+    <a href="#network-and-privacy">Privacy & Security</a>
+  </p>
+
+  <sub>Built with AI assistance.</sub>
+
+</div>
+
+
+---
 
 ## Reason of creation:
 
@@ -10,16 +37,14 @@ I discovered one station's RadioJar stream through network requests, while anoth
 
 I wondered: **why not automate the whole process?**
 
-And so, this tool was bestowed upon this earth!
-
-<img width="215" height="215" alt="f9f9927115a6ed2de7f68214c47b2e67" src="https://github.com/user-attachments/assets/d5e54795-169b-4a18-ad76-ff8bccfe7b48" />
+And so, this tool was bestowed upon this earth.
 
 ## How it works under the hood:
 
 1. Enter a station webpage URL or a direct stream URL in the terminal.
 2. **Radio Relay** checks the page for a supported stream URL and follows supported `stream-player` iframes.
 3. It starts a local HTTP server at `127.0.0.1:8765`.
-4. Add `http://127.0.0` to your **radio player.** (if it supports URLs.)
+4. Add `http://127.0.0.1` to your **radio player.** (if it supports URLs.)
 5. Whenever the player requests `/stream`, **Radio Relay** checks the selected URL again and responds with an HTTP redirect to the stream.
 
 **Radio Relay** does **not** carry, record, or convert the audio. The player connects directly to the station's streaming server after the redirect.
@@ -43,7 +68,7 @@ No third-party Python packages are required.
 4. Paste a station webpage URL or direct stream URL when prompted.
 5. Add this local address to your desktop radio player as a custom station to tune in your :
    ```text
-   http://127.0.0
+   http://127.0.0.1
    ```
 6. Keep **Radio Relay** running while listening. To switch stations, paste another station URL into the terminal, then stop and play the station again in your player.
 7. Enter `q` to quit.
