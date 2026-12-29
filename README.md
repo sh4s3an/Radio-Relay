@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img width="260" alt="Radio Relay" src="https://github.com/user-attachments/assets/e8ea7062-9ca6-4d04-b2b0-65fa99c597ce"/>
+  <img width="260" alt="Radio Relay" src="https://github.com/user-attachments/assets/86129a3c-a7e7-422c-b67b-5288e3a5309a"/>
 
   <h1>*Radio Relay_</h1>
 
