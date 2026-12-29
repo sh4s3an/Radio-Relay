@@ -2,7 +2,7 @@
 
   <img width="260" alt="Radio Relay" src="https://github.com/user-attachments/assets/63e0fa4e-f7be-4873-ba8a-c6ea70d78e23"/>
 
-  <h1>Radio Relay</h1>
+  <h1>*Radio Relay_</h1>
 
   <p>
     <strong>A lightweight, dependency-free Python tool that resolves online radio stream URLs and serves them locally to desktop radio players.</strong>
