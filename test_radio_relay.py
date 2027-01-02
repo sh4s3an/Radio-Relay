@@ -2,19 +2,23 @@
 
 import contextlib
 import gzip
+import hashlib
 import http.client
 import io
 import os
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from unittest import mock
 
 import radio_relay as rr
+from installer import install
 
 AUDIO = b"ID3" + bytes(range(256)) * 64
 
@@ -525,6 +529,30 @@ class CliTests(Base):
                                 capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Radio Relay stopped.", result.stdout)
+
+
+class InstallerTests(unittest.TestCase):
+    def test_installs_only_the_expected_program(self):
+        program = b"print('radio')\n"
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder, "radio_relay.py")
+            target = Path(folder, "target")
+            with mock.patch.object(install, "__file__", str(Path(folder, "install.py"))), \
+                    mock.patch.object(install, "SHA256",
+                                      hashlib.sha256(program).hexdigest()), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                source.write_bytes(b"something else\n")
+                with self.assertRaises(SystemExit):
+                    install.main(["--dir", str(target)])
+                self.assertFalse(target.exists())
+
+                source.write_bytes(program.replace(b"\n", b"\r\n"))
+                install.main(["--dir", str(target)])
+            self.assertEqual((target / "radio_relay.py").read_bytes(), program)
+            launcher = "radio_relay.bat" if os.name == "nt" else "radio-relay"
+            result = subprocess.run([str(target / launcher)], capture_output=True,
+                                    timeout=30)
+            self.assertEqual((result.returncode, result.stdout.strip()), (0, b"radio"))
 
 
 if __name__ == "__main__":
