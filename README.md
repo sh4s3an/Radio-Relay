@@ -1,6 +1,9 @@
 <div align="center">
-
-  <img width="260" alt="Radio Relay" src="https://github.com/user-attachments/assets/86129a3c-a7e7-422c-b67b-5288e3a5309a"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/043cee8f-247e-41b9-85ec-d28ad2e508ef" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/deb5dedc-9518-423f-b8e4-ecadcfeb47f4" />
+    <img width="512" height="512" alt="Radio Relay Logo" src="https://github.com/user-attachments/assets/deb5dedc-9518-423f-b8e4-ecadcfeb47f4" />
+  </picture>
 
   <h1>*Radio Relay_</h1>
 
